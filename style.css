@@ -1,0 +1,185 @@
+/* ── 입력창 옆 버튼 ── */
+#irp_button {
+    position: relative;
+    cursor: pointer;
+    opacity: .75;
+    transition: opacity .15s;
+}
+#irp_button:hover { opacity: 1; }
+#irp_button.irp-has-badge::after {
+    content: '';
+    position: absolute;
+    top: -2px; right: -3px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #ff3040;
+}
+
+/* ── 오버레이 ── */
+#irp-overlay {
+    --bg: #000; --surface: #121212; --line: #262626;
+    --text: #f5f5f5; --muted: #a8a8a8; --blue: #0095f6; --red: #ff3040;
+    position: fixed; inset: 0;
+    z-index: 30000;
+    display: none;
+    align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, .6);
+}
+#irp-overlay.open { display: flex; }
+
+.irp-phone {
+    width: min(430px, 100vw);
+    height: min(880px, 100dvh);
+    display: flex; flex-direction: column;
+    background: var(--bg); color: var(--text);
+    font-size: 14px; line-height: 1.4;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+@media (max-width: 500px) {
+    .irp-phone { height: 100dvh; border-radius: 0; border: 0; }
+}
+
+.irp-top {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+}
+.irp-logo {
+    font: 600 26px/1 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive;
+    margin-right: auto;
+}
+#irp-status { display: none; font-size: 12px; color: var(--muted); }
+#irp-status.show { display: inline; }
+
+.irp-ic {
+    background: none; border: 0; color: var(--text);
+    font-size: 18px; padding: 6px; cursor: pointer;
+}
+
+#irp-view { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+
+/* ── 탭바 ── */
+.irp-tabs {
+    display: flex;
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.irp-tabs button {
+    position: relative; flex: 1;
+    background: none; border: 0; color: var(--muted);
+    font-size: 21px; padding: 12px 0; cursor: pointer;
+}
+.irp-tabs button.active { color: var(--text); }
+.irp-tabs button.irp-dot::after {
+    content: ''; position: absolute; top: 9px; left: calc(50% + 10px);
+    width: 7px; height: 7px; border-radius: 50%; background: var(--red);
+}
+
+/* ── 아바타 ── */
+.irp-av {
+    --s: 32px;
+    width: var(--s); height: var(--s); flex: none;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    overflow: hidden;
+}
+.irp-av img, .irp-av span {
+    width: 100%; height: 100%; object-fit: cover;
+    display: grid; place-items: center;
+    font-weight: 600; font-size: calc(var(--s) * .42); color: #fff;
+}
+.irp-av.ring {
+    padding: 2px;
+    background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+.irp-av.ring img, .irp-av.ring span { border: 2px solid var(--bg); border-radius: 50%; box-sizing: border-box; }
+
+/* ── 게시물 ── */
+.irp-post { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.irp-post-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.irp-who { display: flex; flex-direction: column; margin-right: auto; }
+.irp-who small { color: var(--muted); font-size: 12px; }
+
+.irp-photo {
+    aspect-ratio: 1 / 1;
+    display: grid; place-items: center;
+    padding: 28px;
+    background: linear-gradient(135deg, hsl(var(--h1) 50% 36%), hsl(var(--h2) 55% 20%));
+    text-align: center;
+}
+.irp-photo p { margin: 0; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .92); text-wrap: balance; }
+.irp-photo i { font-size: 44px; color: rgba(255, 255, 255, .5); }
+
+.irp-actions { display: flex; gap: 4px; padding: 6px 8px 0; }
+.irp-actions button {
+    background: none; border: 0; color: var(--text);
+    font-size: 24px; padding: 4px 6px; cursor: pointer;
+}
+.irp-actions button.on { color: var(--red); }
+
+.irp-likes, .irp-cap, .irp-cmts, .irp-time { padding: 2px 12px; }
+.irp-likes { font-weight: 600; }
+.irp-cap b, .irp-cmts b { margin-right: 4px; }
+.irp-cmts > div { margin-top: 2px; }
+.irp-tag { color: #8fc9ff; }
+.irp-time { color: var(--muted); font-size: 11px; margin-top: 4px; }
+.irp-more { background: none; border: 0; color: var(--muted); padding: 2px 12px; cursor: pointer; }
+
+.irp-cform { display: flex; gap: 8px; padding: 8px 12px 0; }
+.irp-cform input {
+    flex: 1; min-width: 0;
+    background: transparent; border: 0; border-bottom: 1px solid var(--line);
+    color: var(--text); padding: 4px 0; outline: none;
+}
+.irp-cform input:focus { border-color: var(--muted); }
+.irp-cform button { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; }
+
+/* ── 폼 / 공통 ── */
+.irp-form { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.irp-form label { font-weight: 600; margin-top: 8px; }
+.irp-form label small { color: var(--muted); font-weight: 400; }
+.irp-form input, .irp-form textarea {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    color: var(--text); padding: 10px; font: inherit; resize: vertical;
+}
+.irp-btn {
+    background: var(--blue); color: #fff; border: 0; border-radius: 8px;
+    padding: 10px 16px; font-weight: 600; cursor: pointer; margin-top: 12px;
+}
+.irp-btn.sm { padding: 6px 12px; margin: 0; }
+.irp-btn.ghost { background: var(--line); color: var(--text); }
+.irp-hint { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+
+.irp-empty { text-align: center; padding: 70px 30px; color: var(--muted); }
+.irp-empty > i { font-size: 46px; margin-bottom: 14px; }
+.irp-empty h3 { color: var(--text); margin: 0 0 6px; }
+.irp-empty p { margin: 0; }
+
+.irp-sec { margin: 0; padding: 14px 14px 6px; font-size: 15px; }
+.irp-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+.irp-row-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.irp-row-t small { color: var(--muted); }
+
+.irp-prof { display: flex; align-items: center; gap: 22px; padding: 16px 16px 8px; }
+.irp-stats { flex: 1; display: flex; justify-content: space-around; text-align: center; color: var(--muted); font-size: 12px; }
+.irp-stats b { display: block; color: var(--text); font-size: 16px; }
+.irp-prof-name { padding: 0 16px; display: flex; flex-direction: column; }
+.irp-prof-name small { color: var(--muted); }
+.irp-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 16px 14px; border-bottom: 1px solid var(--line); }
+.irp-chips span { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 3px 9px 3px 4px; font-size: 12px; }
+
+/* ── 확장 설정 패널 ── */
+.irp-settings .irp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.irp-settings label { display: block; font-size: 12px; }
+.irp-settings .irp-note { display: block; opacity: .7; margin: 4px 0 8px; }
+.irp-add { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.irp-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.irp-npc { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(128, 128, 128, .25); }
+.irp-npc-t { flex: 1; min-width: 0; }
+.irp-npc-bio { font-size: 12px; opacity: .7; }
+.irp-npc-b { display: flex; gap: 4px; }
+.irp-st { font-size: 11px; padding: 1px 6px; border-radius: 8px; background: rgba(128, 128, 128, .25); }
+.irp-st.following { background: rgba(60, 170, 90, .35); }
+.irp-st.requested { background: rgba(0, 149, 246, .35); }
